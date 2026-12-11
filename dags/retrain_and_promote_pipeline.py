@@ -61,6 +61,7 @@ def _bump_major_version(version_str: str) -> str:
     schedule="@daily",
     start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
     catchup=False,
+    max_active_runs=1,
     default_args={
         "owner": "propval-mlops",
         "retries": 2,
@@ -218,13 +219,13 @@ def retrain_and_promote_pipeline():
 
             version_archive_dir = ARCHIVE_DIR / f"v{old_version}"
             version_archive_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(champ_metrics_path, version_archive_dir / "metrics.json")
+            shutil.copyfile(champ_metrics_path, version_archive_dir / "metrics.json")
             if champ_model_path.exists():
-                shutil.copy2(champ_model_path, version_archive_dir / "model.joblib")
+                shutil.copyfile(champ_model_path, version_archive_dir / "model.joblib")
             logger.info("Archived previous champion v%s to %s", old_version, version_archive_dir)
 
         new_version = _bump_major_version(old_version)
-        shutil.copy2(best["model_path"], champ_model_path)
+        shutil.copyfile(best["model_path"], champ_model_path)
 
         now_iso = datetime.now(timezone.utc).isoformat()
         promoted_metadata = {
