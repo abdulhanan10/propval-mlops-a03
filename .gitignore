@@ -1,0 +1,28 @@
+# Environment & Credentials
+.env
+*.pem
+*.key
+.aws/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Raw datasets & generated large artifacts
+data/*.csv
+artifacts/champion/*.joblib
+artifacts/champion/*.json
+artifacts/candidates/
+artifacts/archive/
+artifacts/staging/
+artifacts/predictions/
+artifacts/batch_stats.json
+artifacts/prediction_log.jsonl
+
+# Astro / Airflow runtime state
+.astro/
+airflow.db
+logs/
